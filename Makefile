@@ -88,7 +88,7 @@ nerdfonts:
 	git sparse-checkout init --cone
 	git sparse-checkout set patched-fonts/JetBrainsMono
 	git checkout
-	./install.sh JetBrainsMono
+	./install.sh install JetBrainsMono
 
 .PHONY: gnome-hacks
 gnome-hacks:
