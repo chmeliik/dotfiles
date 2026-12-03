@@ -14,7 +14,7 @@ return {
     },
   },
   -- Python
-  pyright = {},
+  ty = {},
   ruff = {
     init_options = {
       settings = {
