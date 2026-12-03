@@ -1,4 +1,5 @@
 {
+  "model": "sonnet",
   "enabledPlugins": {
     "component-build-status@konflux-skills": true,
     "debugging-pipeline-failures@konflux-skills": true,
@@ -14,6 +15,11 @@
       }
     }
   },
-  "editorMode": "vim",
-  "model": "claude-sonnet-5"
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "tui": "default",
+  "editorMode": "vim"
 }
