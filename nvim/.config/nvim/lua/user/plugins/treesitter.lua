@@ -22,13 +22,12 @@ return {
         end
 
         -- auto-install parser if not yet installed
-        nvim_ts.install(lang):wait(10000)
-
-        -- enable nvim built-in treesitter integration
-        local ok, err = pcall(vim.treesitter.start, event.buf, lang)
-        if not ok and err ~= nil then
-          vim.notify(err, vim.log.levels.ERROR)
-        end
+        nvim_ts.install(lang):await(function(err)
+          if err == nil then
+            -- if install succeeds, enable nvim built-in treesitter integration
+            vim.treesitter.start(event.buf, lang)
+          end
+        end)
       end,
     })
   end,
