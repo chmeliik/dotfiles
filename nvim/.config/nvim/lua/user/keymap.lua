@@ -28,3 +28,8 @@ map("n", "<Leader>ca", vim.lsp.buf.code_action)
 map("n", "<Leader>F", function()
   vim.lsp.buf.format({ async = true })
 end)
+
+-- treesitter incremental selection
+map("n", "<CR>", "van", { remap = true, desc = "Init treesitter selection" })
+map("v", "<Tab>", "an", { remap = true, desc = "Increment treesitter selection" })
+map("v", "<S-Tab>", "in", { remap = true, desc = "Decrement treesitter selection" })

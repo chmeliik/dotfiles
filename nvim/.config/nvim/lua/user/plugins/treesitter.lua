@@ -1,30 +1,29 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdateSync",
+  lazy = false,
+  build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter.configs").setup({
-      auto_install = true,
-      highlight = {
-        enable = true,
-        disable = { "make", "markdown", "gitcommit", "vim" },
-      },
-      indent = {
-        enable = true,
-        disable = { "python" },
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<CR>",
-          scope_incremental = "<CR>",
-          node_incremental = "<Tab>",
-          node_decremental = "<S-Tab>",
-        },
-        is_supported = function()
-          local mode = vim.api.nvim_get_mode()
-          return mode.mode ~= "c"
-        end,
-      },
+    local nvim_ts = require("nvim-treesitter")
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("user.treesitter", {}),
+      callback = function(event)
+        local filetype = event.match
+
+        local lang = vim.treesitter.language.get_lang(filetype)
+        if lang == nil or not vim.tbl_contains(nvim_ts.get_available(), lang) then
+          return
+        end
+
+        -- auto-install parser if not yet installed
+        nvim_ts.install(lang):wait(10000)
+
+        -- enable nvim built-in treesitter integration
+        local ok, err = pcall(vim.treesitter.start, event.buf, lang)
+        if not ok and err ~= nil then
+          vim.notify(err, vim.log.levels.ERROR)
+        end
+      end,
     })
   end,
 }
